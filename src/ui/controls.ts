@@ -8,7 +8,6 @@ const ARROWS: { action: Action; label: string; name: string }[] = [
     { action: 'right', label: '→', name: 'Move right' },
 ]
 
-// Builds the on-screen controls. They only report what was pressed;
 export type Controls = {
     element: HTMLElement
     flash: (action: Action) => void
@@ -28,6 +27,13 @@ export function createControls(onAction: (action: Action) => void): Controls {
         buttons.set(action, button)
     }
 
+    const rest = createActionButton({ label: 'R', name: 'Rest', onPress: () => onAction('rest') })
+    buttons.set('rest', rest)
+
+    const element = document.createElement('div')
+    element.className = 'controls'
+    element.append(arrows, rest)
+
     // Lights a button up for a moment, e.g. when its key was pressed.
     function flash(action: Action): void {
         buttons.get(action)?.animate(
@@ -36,5 +42,5 @@ export function createControls(onAction: (action: Action) => void): Controls {
         )
     }
 
-    return { element: arrows, flash }
+    return { element, flash }
 }

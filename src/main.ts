@@ -25,7 +25,7 @@ const KEY_ACTIONS: Record<string, Action | undefined> = {
     KeyA: 'left',
     ArrowRight: 'right',
     KeyD: 'right',
-    Space: 'wait',
+    KeyR: 'rest',
 }
 
 // The single entry point for player input: keys now, buttons next.
@@ -39,6 +39,7 @@ document.body.append(controls.element)
 window.addEventListener('keydown', (event) => {
     const action = KEY_ACTIONS[event.code]
     if (!action) return // not a game key: let the browser handle it
+    if (event.ctrlKey || event.metaKey) return // e.g. Cmd+R: let the browser reload
 
     event.preventDefault()
     controls.flash(action)

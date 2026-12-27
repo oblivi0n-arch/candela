@@ -23,6 +23,12 @@ canvas {
   display: block;
 }
 
+.controls {
+  display: flex;
+  align-items: center;
+  gap: 32px;
+}
+
 .arrows {
   display: grid;
   grid-template-areas:

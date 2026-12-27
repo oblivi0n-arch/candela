@@ -63,7 +63,7 @@ describe('tryMove', () => {
     it('does not move the player onto an enemy', () => {
         const state = createInitialState(parseMap(ROOM))
         state.player = { x: 2, y: 2 }
-        state.map.enemies = [{ x: 3, y: 2 }]
+        state.enemies = [{ x: 3, y: 2, kind: 'knight', hp: 2 }]
 
         const moved = tryMove(state, 1, 0)
 

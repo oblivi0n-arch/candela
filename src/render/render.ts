@@ -37,7 +37,7 @@ export function render(ctx: CanvasRenderingContext2D, state: GameState): void {
     if (state.map.key && !state.hasKey) {
         drawGlyph(ctx, 'F', state.map.key.x, state.map.key.y, COLORS.key)
     }
-    for (const enemy of state.map.enemies) {
+    for (const enemy of state.enemies) {
         drawGlyph(ctx, 'K', enemy.x, enemy.y, COLORS.enemy)
     }
     drawGlyph(ctx, '@', state.player.x, state.player.y, COLORS.player)

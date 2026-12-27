@@ -50,10 +50,3 @@ window.addEventListener('keydown', (event) => {
     controls.flash(action)
     handleAction(action)
 })
-
-document.querySelectorAll<HTMLButtonElement>('[data-action]').forEach((button) => {
-    button.addEventListener('click', () => {
-        const action = button.dataset.action as Action | undefined
-        if (action) handleAction(action)
-    })
-})

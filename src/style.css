@@ -14,13 +14,15 @@ body {
 
 body {
   display: grid;
-  place-content: center;
+  place-content: safe center; /* if it does not fit, scroll instead of cutting the top */
   justify-items: center;
   gap: 24px;
 }
 
 canvas {
   display: block;
+  max-width: 100%; /* never wider than the screen */
+  height: auto; /* keep the proportions */
 }
 
 .controls {

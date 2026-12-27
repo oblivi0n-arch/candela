@@ -14,9 +14,44 @@ body {
 
 body {
   display: grid;
-  place-items: center;
+  place-content: center;
+  justify-items: center;
+  gap: 24px;
 }
 
 canvas {
   display: block;
+}
+
+.arrows {
+  display: grid;
+  grid-template-areas:
+    '.    up   .'
+    'left down right';
+  gap: 8px;
+}
+
+.action-button {
+  width: 56px;
+  height: 56px;
+  border: 1px solid color-mix(in srgb, var(--color-paper) 55%, transparent);
+  border-radius: 0;
+  background: transparent;
+  color: var(--color-paper);
+  font: 24px var(--font-grid);
+  cursor: pointer;
+  touch-action: manipulation; /* no double-tap zoom while tapping fast */
+  -webkit-tap-highlight-color: transparent; /* no blue flash on tap */
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.action-button:active {
+  border-color: var(--color-gold);
+  color: var(--color-gold);
+}
+
+.action-button:focus-visible {
+  outline: 2px solid var(--color-gold);
+  outline-offset: 2px;
 }

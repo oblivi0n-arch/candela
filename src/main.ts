@@ -5,6 +5,7 @@ import { applyThemeToPage } from './render/theme'
 import { performAction, type Action } from './game/action'
 import { parseMap } from './game/map'
 import level1 from './levels/level-1.txt?raw'
+import { createControls } from './ui/controls'
 
 const canvas = document.querySelector<HTMLCanvasElement>('#game')
 if (!canvas) throw new Error('Canvas #game not found')
@@ -33,6 +34,7 @@ function handleAction(action: Action): void {
     render(ctx, state)
 }
 
+document.body.append(createControls(handleAction))
 window.addEventListener('keydown', (event) => {
     const action = KEY_ACTIONS[event.code]
     if (!action) return // not a game key: let the browser handle it

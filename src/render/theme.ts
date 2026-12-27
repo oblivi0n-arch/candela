@@ -1,7 +1,7 @@
 // The single place for the game's look: palette, fonts and grid size.
 // Change a value here and both the canvas and the page follow.
 
-// Base palette (from mechanika.md).
+// Base palette of colors. The rest of the colors are derived from these.
 export const PALETTE = {
     ink: '#08080a', // background
     paper: '#ece8df', // text and glyphs
@@ -34,4 +34,5 @@ export function applyThemeToPage(): void {
     for (const [name, value] of Object.entries(PALETTE)) {
         root.style.setProperty(`--color-${name}`, value)
     }
+    root.style.setProperty('--font-grid', FONTS.grid)
 }

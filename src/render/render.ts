@@ -11,7 +11,6 @@ export function setupCanvas(canvas: HTMLCanvasElement, state: GameState): Canvas
     canvas.width = state.map.cols * CELL * dpr
     canvas.height = state.map.rows * CELL * dpr
     canvas.style.width = `${state.map.cols * CELL}px`
-    canvas.style.height = `${state.map.rows * CELL}px`
     ctx.scale(dpr, dpr)
 
     ctx.font = `${CELL * 0.8}px ${FONTS.grid}`

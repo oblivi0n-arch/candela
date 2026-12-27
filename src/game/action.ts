@@ -3,7 +3,7 @@ import { tryMove } from './move'
 import { endTurn } from './turn'
 
 // Everything the player can do, no matter if it came from a key or a button.
-export type Action = 'up' | 'down' | 'left' | 'right' | 'wait'
+export type Action = 'up' | 'down' | 'left' | 'right' | 'rest'
 
 // Performs one player action and ends the turn if it counted.
 // Returns true if a turn was used.
@@ -25,7 +25,8 @@ function applyAction(state: GameState, action: Action): boolean {
             return tryMove(state, -1, 0)
         case 'right':
             return tryMove(state, +1, 0)
-        case 'wait':
-            return true // waiting is always a valid action
+        case 'rest':
+            // TODO: restore stamina here once it exists; for now resting only uses a turn.
+            return true
     }
 }

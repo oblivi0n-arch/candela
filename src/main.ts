@@ -5,6 +5,7 @@ import { applyThemeToPage } from './render/theme'
 import { performAction, type Action } from './game/action'
 import { parseMap } from './game/map'
 import level1 from './levels/level-1.txt?raw'
+import { createControls } from './ui/controls'
 
 const canvas = document.querySelector<HTMLCanvasElement>('#game')
 if (!canvas) throw new Error('Canvas #game not found')
@@ -24,7 +25,7 @@ const KEY_ACTIONS: Record<string, Action | undefined> = {
     KeyA: 'left',
     ArrowRight: 'right',
     KeyD: 'right',
-    Space: 'wait',
+    KeyR: 'rest',
 }
 
 // The single entry point for player input: keys now, buttons next.
@@ -33,10 +34,14 @@ function handleAction(action: Action): void {
     render(ctx, state)
 }
 
+const controls = createControls(handleAction)
+document.body.append(controls.element)
 window.addEventListener('keydown', (event) => {
     const action = KEY_ACTIONS[event.code]
     if (!action) return // not a game key: let the browser handle it
+    if (event.ctrlKey || event.metaKey) return // e.g. Cmd+R: let the browser reload
 
     event.preventDefault()
+    controls.flash(action)
     handleAction(action)
 })

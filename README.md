@@ -9,8 +9,8 @@ A turn-based game in the browser, drawn as a grid of letters on a canvas. *Cande
 ## Current build
 
 - One level, loaded from a plain text file (`#` is a wall, `.` is floor, `@` is where you start, `>` is the exit).
-- Move with the arrow keys or WASD; `Space` waits a turn.
-- Walls block movement; every move or wait counts as a turn.
+- Move with the arrow keys or WASD, or with the on-screen buttons; `R` rests for a turn.
+- Walls block movement; every move or rest counts as a turn.
 - Reaching the exit ends the game and shows a victory message.
 
 It's still a foundation: there are no enemies, items or further levels yet.

@@ -34,11 +34,13 @@ function handleAction(action: Action): void {
     render(ctx, state)
 }
 
-document.body.append(createControls(handleAction))
+const controls = createControls(handleAction)
+document.body.append(controls.element)
 window.addEventListener('keydown', (event) => {
     const action = KEY_ACTIONS[event.code]
     if (!action) return // not a game key: let the browser handle it
 
     event.preventDefault()
+    controls.flash(action)
     handleAction(action)
 })

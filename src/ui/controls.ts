@@ -9,16 +9,32 @@ const ARROWS: { action: Action; label: string; name: string }[] = [
 ]
 
 // Builds the on-screen controls. They only report what was pressed;
+export type Controls = {
+    element: HTMLElement
+    flash: (action: Action) => void
+}
+
+// Builds the on-screen controls. They only report what was pressed;
 // what the action does is decided by the caller.
-export function createControls(onAction: (action: Action) => void): HTMLElement {
+export function createControls(onAction: (action: Action) => void): Controls {
     const arrows = document.createElement('div')
     arrows.className = 'arrows'
+    const buttons = new Map<Action, HTMLButtonElement>()
 
     for (const { action, label, name } of ARROWS) {
         const button = createActionButton({ label, name, onPress: () => onAction(action) })
         button.style.gridArea = action
         arrows.append(button)
+        buttons.set(action, button)
     }
 
-    return arrows
+    // Lights a button up for a moment, e.g. when its key was pressed.
+    function flash(action: Action): void {
+        buttons.get(action)?.animate(
+            [{ color: 'var(--color-gold)', borderColor: 'var(--color-gold)', offset: 0 }],
+            { duration: 200, easing: 'ease-in' },
+        )
+    }
+
+    return { element: arrows, flash }
 }

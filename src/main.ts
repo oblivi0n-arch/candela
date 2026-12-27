@@ -1,9 +1,9 @@
 import './style.css'
 import { createInitialState } from './game/state'
 import { setupCanvas, render } from './render/render'
-import { applyThemeToPage } from './render/theme'
+import { applyThemeToPage, CELL } from './render/theme'
 import { performAction, type Action } from './game/action'
-import { parseMap } from './game/map'
+import { parseMap, transposeMap } from './game/map'
 import level1 from './levels/level-1.txt?raw'
 import { createControls } from './ui/controls'
 
@@ -12,7 +12,12 @@ if (!canvas) throw new Error('Canvas #game not found')
 
 applyThemeToPage()
 
-const state = createInitialState(parseMap(level1))
+const parsedMap = parseMap(level1, 2)
+const map =
+    parsedMap.cols * CELL > window.innerWidth && parsedMap.rows < parsedMap.cols
+        ? transposeMap(parsedMap)
+        : parsedMap
+const state = createInitialState(map)
 const ctx = setupCanvas(canvas, state)
 render(ctx, state)
 
@@ -44,4 +49,11 @@ window.addEventListener('keydown', (event) => {
     event.preventDefault()
     controls.flash(action)
     handleAction(action)
+})
+
+document.querySelectorAll<HTMLButtonElement>('[data-action]').forEach((button) => {
+    button.addEventListener('click', () => {
+        const action = button.dataset.action as Action | undefined
+        if (action) handleAction(action)
+    })
 })

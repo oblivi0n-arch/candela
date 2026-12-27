@@ -30,6 +30,44 @@ describe('parseMap', () => {
         expect(map.start).toEqual({ x: 1, y: 1 })
     })
 
+    it('keeps the selected enemy position while treating its tile as floor', () => {
+        const map = parseMap(`
+#####
+#@K>#
+#####
+`)
+
+        expect(map.enemies).toEqual([{ x: 2, y: 1 }])
+        expect(map.tiles[1][2]).toBe('floor')
+    })
+
+    it('selects one enemy by default from s spawn points', () => {
+        const map = parseMap(`
+######
+#s@>s#
+######
+`)
+
+        expect(map.enemies).toHaveLength(1)
+        expect([1, 4]).toContain(map.enemies[0].x)
+        expect(map.enemies[0].y).toBe(1)
+    })
+
+    it('randomly selects multiple distinct enemy positions from s spawns', () => {
+        const map = parseMap(`
+#######
+#s.s.s#
+#@...>#
+#######
+`, 2)
+
+        expect(map.enemies).toHaveLength(2)
+        expect(new Set(map.enemies.map(({ x, y }) => `${x},${y}`)).size).toBe(2)
+        expect(map.enemies.every(({ y }) => y === 1)).toBe(true)
+        expect(map.enemies.every(({ x }) => [1, 3, 5].includes(x))).toBe(true)
+        expect(map.enemies.every(({ x, y }) => map.tiles[y][x] === 'floor')).toBe(true)
+    })
+
     it('rejects a map without an end', () => {
         expect(() => parseMap('###\n#@#\n###')).toThrow()
     })

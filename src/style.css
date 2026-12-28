@@ -25,6 +25,58 @@ canvas {
   height: auto; /* keep the proportions */
 }
 
+main {
+  display: grid;
+  gap: 16px;
+  width: max-content;
+  max-width: 100%;
+}
+
+.player-hud {
+  display: flex;
+  justify-content: space-around;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: clamp(8px, 2vw, 24px);
+  width: 100%;
+  max-width: 100%;
+  padding-inline: 8px;
+  box-sizing: border-box;
+  font-family: var(--font-grid);
+  color: var(--color-paper);
+}
+
+.hud-meter {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-width: max-content;
+}
+
+.hud-label {
+  padding: 0 15px 0 0;
+  font-size: 16px;
+  white-space: nowrap;
+}
+
+.hud-bar {
+  display: flex;
+  flex: none;
+  gap: 3px;
+}
+
+.hud-segment {
+  box-sizing: border-box;
+  width: 16px;
+  height: 45px;
+  border: 2px solid color-mix(in srgb, var(--color-paper) 80%, transparent);
+}
+
+.hud-segment.is-filled {
+  background: var(--color-paper);
+}
+
 .controls {
   display: flex;
   align-items: center;

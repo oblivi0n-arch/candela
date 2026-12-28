@@ -39,6 +39,7 @@ const KEY_ACTIONS: Record<string, Action | undefined> = {
 
 // The single entry point for player input: keys now, buttons next.
 function handleAction(action: Action): void {
+    console.log(state.stamina)
     if (performAction(state, action)) console.log('turn', state.turn)
     hud.update(state.hp, state.stamina)
     render(ctx, state)

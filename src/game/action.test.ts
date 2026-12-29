@@ -40,3 +40,30 @@ test('spendStamina spends only when the player has enough', () => {
     expect(spendStamina(state, 3)).toBe(false)
     expect(state.stamina).toBe(2)
 })
+
+test('attacking uses a turn and removes an enemy after two hits', () => {
+    const state = createInitialState(parseMap('#####\n#@K>#\n#####'))
+
+    expect(performAction(state, 'right')).toBe(true)
+    expect(state.player).toEqual({ x: 1, y: 1 })
+    expect(state.enemies[0].hp).toBe(1)
+    expect(state.stamina).toBe(3)
+    expect(state.turn).toBe(1)
+
+    expect(performAction(state, 'right')).toBe(true)
+    expect(state.player).toEqual({ x: 1, y: 1 })
+    expect(state.enemies).toHaveLength(0)
+    expect(state.stamina).toBe(1)
+    expect(state.turn).toBe(2)
+})
+
+test('cannot attack without enough stamina', () => {
+    const state = createInitialState(parseMap('#####\n#@K>#\n#####'))
+    state.stamina = 1
+
+    expect(performAction(state, 'right')).toBe(false)
+    expect(state.player).toEqual({ x: 1, y: 1 })
+    expect(state.enemies[0].hp).toBe(2)
+    expect(state.stamina).toBe(1)
+    expect(state.turn).toBe(0)
+})

@@ -3,6 +3,8 @@ import type { GameState } from './state'
 import { tryMove } from './move'
 import { endTurn } from './turn'
 
+export { spendStamina } from './stamina'
+
 // Everything the player can do, no matter if it came from a key or a button.
 export type Action = 'up' | 'down' | 'left' | 'right' | 'rest'
 
@@ -14,12 +16,6 @@ export function performAction(state: GameState, action: Action): boolean {
     const acted = applyAction(state, action)
     if (acted) endTurn(state)
     return acted
-}
-
-export function spendStamina(state: GameState, amount: number): boolean {
-    if (!Number.isFinite(amount) || amount < 0 || state.stamina < amount) return false
-    state.stamina -= amount
-    return true
 }
 
 function applyAction(state: GameState, action: Action): boolean {

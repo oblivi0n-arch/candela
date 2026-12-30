@@ -29,7 +29,7 @@ describe('endTurn', () => {
         endTurn(state)
 
         // Shortest path around the wall goes up through (5, 2) or left; either way it moves 1 step
-        const enemy = state.map.enemies[0]
+        const enemy = state.enemies[0]
         const dist = Math.abs(enemy.x - 5) + Math.abs(enemy.y - 3)
         expect(dist).toBe(1)
     })
@@ -48,7 +48,7 @@ describe('endTurn', () => {
 
         endTurn(state)
 
-        expect(state.map.enemies[0]).toEqual({ x: 5, y: 1 })
+        expect(state.enemies[0]).toMatchObject({ x: 5, y: 1 })
     })
 
     it('lets a trailing enemy follow without detouring around a leading enemy', () => {
@@ -69,8 +69,8 @@ describe('endTurn', () => {
 
         endTurn(state)
 
-        expect(state.map.enemies[0]).toEqual({ x: 2, y: 2 })
-        expect(state.map.enemies[1]).toEqual({ x: 5, y: 2 })
+        expect(state.enemies[0]).toMatchObject({ x: 2, y: 2 })
+        expect(state.enemies[1]).toMatchObject({ x: 5, y: 2 })
     })
 
     it('does not move an enemy onto the player position', () => {
@@ -87,6 +87,6 @@ describe('endTurn', () => {
 
         endTurn(state)
 
-        expect(state.map.enemies[0]).toEqual({ x: 2, y: 1 })
+        expect(state.enemies[0]).toMatchObject({ x: 2, y: 1 })
     })
 })

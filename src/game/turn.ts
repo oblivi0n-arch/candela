@@ -47,9 +47,9 @@ function nextStepTowards(
 }
 
 function moveEnemies(state: GameState): void {
-    const occupied = new Set(state.map.enemies.map((e) => posKey(e.x, e.y)))
+    const occupied = new Set(state.enemies.map((e) => posKey(e.x, e.y)))
 
-    for (const enemy of state.map.enemies) {
+    for (const enemy of state.enemies) {
         occupied.delete(posKey(enemy.x, enemy.y))
         const step = nextStepTowards(state.map, enemy, state.player, occupied)
         if (step && !(step.x === state.player.x && step.y === state.player.y)) {

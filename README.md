@@ -4,7 +4,7 @@
 
 A turn-based game in the browser, drawn as a grid of letters on a canvas. *Candela* is Latin for a candle.
 
-**Play the current build:** [oblivi0n-arch.github.io/candela](https://oblivi0n-arch.github.io/candela/)
+**Play the current build:** [candela.ysena.dev](https://candela.ysena.dev/)
 
 ## Current build
 
@@ -29,7 +29,7 @@ npm run test:run   # tests (Vitest)
 npm run build      # a single HTML file in dist/
 ```
 
-Every pull request runs the tests and the build. Every push to `main` also deploys the game to GitHub Pages.
+Every pull request runs the tests and the build. Every push to `main` also deploys the game to Cloudflare Pages.
 
 ## Built with
 

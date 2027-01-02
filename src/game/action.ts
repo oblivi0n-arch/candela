@@ -2,8 +2,7 @@ import { PLAYER } from './balance'
 import type { GameState } from './state'
 import { tryMove } from './move'
 import { endTurn } from './turn'
-
-export { spendStamina } from './stamina'
+import { restoreStamina } from './stamina'
 
 // Everything the player can do, no matter if it came from a key or a button.
 export type Action = 'up' | 'down' | 'left' | 'right' | 'rest'
@@ -29,7 +28,7 @@ function applyAction(state: GameState, action: Action): boolean {
         case 'right':
             return tryMove(state, +1, 0)
         case 'rest':
-            state.stamina = Math.min(PLAYER.maxStamina, state.stamina + PLAYER.restGain)
+            restoreStamina(state, PLAYER.restGain)
             return true
     }
 }

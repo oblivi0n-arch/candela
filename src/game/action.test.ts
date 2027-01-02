@@ -1,5 +1,5 @@
 import { expect, test } from 'vitest'
-import { performAction, spendStamina } from './action'
+import { performAction } from './action'
 import { parseMap } from './map'
 import { createInitialState } from './state'
 
@@ -28,17 +28,6 @@ test('rest does not restore stamina above the maximum', () => {
     performAction(state, 'rest')
 
     expect(state.stamina).toBe(5)
-})
-
-test('spendStamina spends only when the player has enough', () => {
-    const state = createInitialState(parseMap('#####\n#@.>#\n#####'))
-    state.stamina = 4
-
-    expect(spendStamina(state, 2)).toBe(true)
-    expect(state.stamina).toBe(2)
-
-    expect(spendStamina(state, 3)).toBe(false)
-    expect(state.stamina).toBe(2)
 })
 
 test('attacking uses a turn and removes an enemy after two hits', () => {

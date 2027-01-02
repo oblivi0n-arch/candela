@@ -28,7 +28,6 @@ function applyAction(state: GameState, action: Action): boolean {
         case 'right':
             return tryMove(state, +1, 0)
         case 'rest':
-            restoreStamina(state, PLAYER.restGain)
-            return true
+            return restoreStamina(state, PLAYER.restGain)
     }
 }

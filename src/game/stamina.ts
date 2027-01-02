@@ -7,6 +7,8 @@ export function spendStamina(state: GameState, amount: number): boolean {
     return true
 }
 
-export function restoreStamina(state: GameState, amount: number): void {
+export function restoreStamina(state: GameState, amount: number): boolean {
+    if (state.stamina >= PLAYER.maxStamina) return false
     state.stamina = Math.min(PLAYER.maxStamina, state.stamina + amount)
+    return true
 }

@@ -28,7 +28,6 @@ canvas {
 main {
   display: grid;
   gap: 16px;
-  width: max-content;
   max-width: 100%;
 }
 
@@ -39,6 +38,7 @@ main {
   align-items: center;
   gap: clamp(8px, 2vw, 24px);
   width: 100%;
+  contain: inline-size; /* the map sets the width, not the HUD */
   max-width: 100%;
   padding-inline: 8px;
   box-sizing: border-box;
@@ -75,6 +75,20 @@ main {
 
 .hud-segment.is-filled {
   background: var(--color-paper);
+}
+
+/* Phones: both meters in one short row, so the controls stay on screen. */
+@media (max-width: 639px) {
+  .hud-label {
+    padding: 0;
+    font-size: 14px;
+  }
+
+  .hud-segment {
+    width: 8px;
+    height: 16px;
+    border-width: 1px;
+  }
 }
 
 .controls {

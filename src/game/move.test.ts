@@ -60,15 +60,16 @@ describe('tryMove', () => {
         expect(state.player).toEqual({ x: 5, y: 2 })
     })
 
-    it('does not move the player onto an enemy', () => {
+    it('attacks an enemy without moving the player', () => {
         const state = createInitialState(parseMap(ROOM))
         state.player = { x: 2, y: 2 }
         state.enemies = [{ x: 3, y: 2, kind: 'knight', hp: 2 }]
 
         const moved = tryMove(state, 1, 0)
 
-        expect(moved).toBe(false)
+        expect(moved).toBe(true)
         expect(state.player).toEqual({ x: 2, y: 2 })
+        expect(state.enemies[0].hp).toBe(1)
     })
 
     it('requires collecting the key before winning at the exit', () => {

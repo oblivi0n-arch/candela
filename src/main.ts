@@ -6,6 +6,7 @@ import { performAction, type Action } from './game/action'
 import { parseMap, transposeMap } from './game/map'
 import level1 from './levels/level-1.txt?raw'
 import { createControls } from './ui/controls'
+import { createPlayerHud } from './ui/player-hud'
 
 const canvas = document.querySelector<HTMLCanvasElement>('#game')
 if (!canvas) throw new Error('Canvas #game not found')
@@ -18,6 +19,9 @@ const map =
         ? transposeMap(parsedMap)
         : parsedMap
 const state = createInitialState(map)
+const hud = createPlayerHud()
+canvas.before(hud.element)
+hud.update(state.hp, state.stamina)
 const ctx = setupCanvas(canvas, state)
 render(ctx, state)
 
@@ -35,7 +39,9 @@ const KEY_ACTIONS: Record<string, Action | undefined> = {
 
 // The single entry point for player input: keys now, buttons next.
 function handleAction(action: Action): void {
+    console.log(state.stamina)
     if (performAction(state, action)) console.log('turn', state.turn)
+    hud.update(state.hp, state.stamina)
     render(ctx, state)
 }
 
